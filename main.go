@@ -77,8 +77,9 @@ func (g *Game) Update() error {
 	// update direction based on input
 	g.player.input()
 	// updating snake position every second
-	if int(time.Now().Unix()) > g.time {
-		g.time = int(time.Now().Unix())
+	currentTime := int(time.Now().Unix())
+	if currentTime > g.time {
+		g.time = currentTime
 
 		// updating position of body first
 		for i := len(g.player.body) - 1; i > -1; i-- {
@@ -125,7 +126,6 @@ func (g *Game) Update() error {
 		}
 	}
 
-	g.time = int(time.Now().Unix())
 	return nil
 }
 
